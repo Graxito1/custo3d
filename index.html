@@ -613,6 +613,55 @@ details.cat[open] > summary::before { transform: rotate(90deg); }
 @media (max-width: 480px) { .ct-cats li { grid-template-columns: 1fr auto; row-gap: 4px; } .ct-cats .barra { grid-column: 1 / -1; grid-row: 2; } }
 #contab details.cat .tbl td, #contab details.cat .tbl th { white-space: nowrap; }
 body.modo-func #contab, body.modo-func .tabs a[data-v="contabilidade"], body.modo-func #vContab { display: none !important; }
+
+/* ===== Nota fiscal MEI (29/11/2026) ===== */
+.mei-lim { display: grid; gap: 8px; padding: 14px; border-radius: 10px; background: var(--field); border: 1px solid var(--line); }
+.mei-lim .topo { display: flex; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; align-items: baseline; font-size: 14px; }
+.mei-lim .topo b { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 16px; }
+.mei-lim .trilho { height: 12px; border-radius: 999px; background: color-mix(in srgb, var(--muted) 18%, transparent); overflow: hidden; position: relative; }
+.mei-lim .trilho i { display: block; height: 100%; border-radius: 999px; background: var(--c-ext); }
+.mei-lim[data-n="atencao"] .trilho i { background: var(--accent); }
+.mei-lim[data-n="alto"] .trilho i, .mei-lim[data-n="passou"] .trilho i { background: var(--c-fal); }
+.mei-lim .info { display: flex; gap: 6px 18px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.mei-lim .info b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.mei-lim .alerta { font-size: 13px; font-weight: 600; margin: 0; }
+.mei-lim[data-n="atencao"] .alerta { color: var(--accent); }
+.mei-lim[data-n="alto"] .alerta, .mei-lim[data-n="passou"] .alerta { color: var(--c-fal); }
+.chip.nf-ok { color: var(--c-ext); border-color: var(--c-ext); }
+.chip.nf-obg { color: var(--c-fal); border-color: var(--c-fal); }
+.nf-cfg { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; align-items: end; }
+.nf-campos { display: grid; gap: 4px; width: 100%; }
+.nf-campos h3 { margin: 8px 0 2px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.nf-campos h3:first-child { margin-top: 0; }
+.nf-lin { display: grid; grid-template-columns: 130px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.nf-lin span { color: var(--muted); font-size: 13px; }
+.nf-lin b { font-weight: 600; overflow-wrap: anywhere; }
+.nf-lin b.falta { color: var(--c-fal); font-weight: 500; }
+.nf-lin button { padding: 4px 10px; font-size: 12px; }
+.nf-avisos { margin: 0; padding: 10px 12px 10px 28px; border-radius: 8px; background: color-mix(in srgb, var(--c-fal) 10%, transparent); font-size: 13px; width: 100%; box-sizing: border-box; }
+.nf-passo { font-weight: 700; font-size: 14px; justify-self: start; margin: 4px 0 0; }
+.nf-reg { display: grid; grid-template-columns: 1fr 80px 1fr; gap: 10px; width: 100%; }
+.nf-reg .chave { grid-column: 1 / -1; }
+#nfModal .modal-card, #relModal .modal-card { max-width: 620px; justify-items: stretch; }
+#relModal .modal-card { max-width: 800px; }
+.nf-lin b.opc { color: var(--muted); font-weight: 400; }
+@media (max-width: 480px) { .nf-lin { grid-template-columns: 86px minmax(0, 1fr) auto; } .nf-reg { grid-template-columns: 1fr 70px; } .nf-reg .f:last-child { grid-column: 1 / -1; } }
+#nfModal .actions, #relModal .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.rel-wrap { display: block; overflow-x: auto; }
+.rel-folha { background: #ffffff; color: #000000; font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; padding: 14mm 12mm; width: 186mm; box-sizing: border-box; box-shadow: 0 1px 4px rgba(0,0,0,.25); margin: 0 auto; }
+@media screen and (max-width: 760px) { .rel-folha { zoom: .44; } }
+.rel-folha h1 { font-size: 13pt; text-align: center; margin: 0 0 4mm; }
+.rel-folha table { width: 100%; border-collapse: collapse; margin-bottom: 3mm; }
+.rel-folha td, .rel-folha th { border: .3mm solid #000; padding: 1.6mm 2mm; text-align: left; vertical-align: top; }
+.rel-folha th { background: #eeeeee; font-size: 10pt; }
+.rel-folha td.v { text-align: right; white-space: nowrap; width: 38mm; font-variant-numeric: tabular-nums; }
+.rel-folha tr.tot td { font-weight: 700; }
+.rel-folha .ass { margin-top: 14mm; display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; text-align: center; font-size: 9.5pt; }
+.rel-folha .ass div { border-top: .3mm solid #000; padding-top: 1.5mm; }
+.rel-folha .anexos { font-size: 9.5pt; margin: 3mm 0 0; }
+.rel-folha .anexos ul { margin: 1mm 0 0 5mm; padding: 0; }
+@media print { .rel-folha { box-shadow: none; zoom: 1 !important; padding: 0; width: auto; } }
+body.modo-func #notas { display: none !important; }
 </style>
 </head>
 <body>
@@ -944,6 +993,47 @@ body.modo-func #contab, body.modo-func .tabs a[data-v="contabilidade"], body.mod
         </div>
       </details>
       <span class="toast" id="toastCt" role="status"></span>
+    </div>
+
+    <div class="pedidos" id="notas">
+      <div class="ped-top">
+        <h2>Nota fiscal MEI</h2>
+        <button type="button" id="btnRelMei">Relatório mensal de receitas</button>
+      </div>
+      <div class="mei-lim" id="meiLim"></div>
+      <p class="hint" style="margin:0">A nota é obrigatória quando o cliente tem <b>CNPJ</b> ou quando o cliente pede. Ela é emitida no app oficial e gratuito <b>Nota Fiscal Fácil (NFF)</b>; aqui o sistema separa os dados de cada pedido para você copiar e guarda o número da nota emitida.</p>
+      <div class="filtros dois">
+        <div class="inp"><select id="nfFiltro" aria-label="Filtrar pedidos por nota">
+          <option value="">Todos os pedidos do mês</option>
+          <option value="obg">Obrigatória e sem nota (CNPJ)</option>
+          <option value="sem">Sem nota</option>
+          <option value="com">Com nota emitida</option>
+        </select></div>
+        <span class="hint" id="nfResumo" style="align-self:center"></span>
+      </div>
+      <div class="tbl-wrap" id="nfWrap">
+        <table class="tbl" style="min-width: 600px">
+          <thead><tr><th>Nº</th><th>Data</th><th>Cliente</th><th style="text-align:right">Valor</th><th>Nota fiscal</th><th></th></tr></thead>
+          <tbody id="nfBody"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="nfVazio">Nenhum pedido neste mês.</p>
+      <details class="cat" id="nfCfgBox">
+        <summary>Dados fixos da nota (configure uma vez)</summary>
+        <div class="cat-corpo">
+          <p class="hint" style="margin:0">Esses dados se repetem em todas as notas. Confirme o NCM e o CFOP com seu contador; depois de salvos, eles aparecem prontos em cada pedido.</p>
+          <div class="nf-cfg">
+            <div class="f"><label for="nfAtiv">O que você vende</label><div class="inp"><select id="nfAtiv"><option value="ind">Peças que eu fabrico (indústria)</option><option value="com">Revenda de mercadoria (comércio)</option></select></div></div>
+            <div class="f"><label for="nfNcm">NCM padrão</label><div class="inp"><input id="nfNcm" type="text" inputmode="numeric" placeholder="8 dígitos" maxlength="10"></div></div>
+            <div class="f"><label for="nfCfopIn">CFOP dentro do estado</label><div class="inp"><input id="nfCfopIn" type="text" inputmode="numeric" maxlength="4"></div></div>
+            <div class="f"><label for="nfCfopOut">CFOP para outro estado</label><div class="inp"><input id="nfCfopOut" type="text" inputmode="numeric" maxlength="4"></div></div>
+            <div class="f"><label for="nfUn">Unidade</label><div class="inp"><input id="nfUn" type="text" maxlength="6"></div></div>
+            <div class="f"><label for="nfAbertura">MEI aberto em (se foi este ano)</label><div class="inp"><input id="nfAbertura" type="month"></div></div>
+          </div>
+          <button type="button" class="primary" id="btnNfCfg" style="justify-self:start">Salvar dados fixos</button>
+        </div>
+      </details>
+      <span class="toast" id="toastNf" role="status"></span>
     </div>
   </section>
 
@@ -1322,6 +1412,45 @@ body.modo-func #contab, body.modo-func .tabs a[data-v="contabilidade"], body.mod
     <div class="etq-wrap"><div id="etqPrint"></div></div>
   </div>
 </div>
+<div class="modal" id="nfModal" hidden role="dialog" aria-modal="true" aria-labelledby="nfTit">
+  <div class="modal-card">
+    <h2 id="nfTit">Nota fiscal do pedido</h2>
+    <ul class="nf-avisos" id="nfAvisos" hidden></ul>
+    <p class="nf-passo">1. Copie os dados para o app Nota Fiscal Fácil</p>
+    <div class="nf-campos" id="nfCampos"></div>
+    <div class="actions">
+      <button type="button" id="nfCopiarTudo">Copiar tudo</button>
+      <a class="link-abrir" href="https://dfe-portal.svrs.rs.gov.br/Nff" target="_blank" rel="noopener noreferrer" style="align-self:center">Abrir portal da Nota Fiscal Fácil ↗</a>
+    </div>
+    <p class="nf-passo">2. Depois de emitir, registre a nota aqui</p>
+    <div class="nf-reg">
+      <div class="f chave"><label for="nfChave">Chave de acesso (44 números, opcional)</label><div class="inp"><input id="nfChave" type="text" inputmode="numeric" autocomplete="off" placeholder="Cole a chave: o número e a série são preenchidos sozinhos"></div><span class="erro" id="nfChaveErro"></span></div>
+      <div class="f"><label for="nfNum">Número da nota</label><div class="inp"><input id="nfNum" type="text" inputmode="numeric"></div></div>
+      <div class="f"><label for="nfSerie">Série</label><div class="inp"><input id="nfSerie" type="text" inputmode="numeric"></div></div>
+      <div class="f"><label for="nfData">Data de emissão</label><div class="inp"><input id="nfData" type="date"></div></div>
+    </div>
+    <div class="actions">
+      <button type="button" class="primary" id="nfSalvar">Registrar nota</button>
+      <button type="button" class="perigo" id="nfRemover" hidden>Apagar registro</button>
+      <button type="button" id="nfFechar">Fechar</button>
+    </div>
+    <span class="toast" id="toastNfM" role="status"></span>
+  </div>
+</div>
+
+<div class="modal" id="relModal" hidden role="dialog" aria-modal="true" aria-labelledby="relTit">
+  <div class="modal-card">
+    <h2 id="relTit">Relatório mensal de receitas brutas</h2>
+    <p class="hint" style="margin:0">Todo mês, até o dia 20, o MEI preenche este relatório do mês anterior e guarda por 5 anos junto com as notas de compra e de venda. Ele não é enviado a ninguém. Os valores vêm dos pedidos do mês (sem os cancelados).</p>
+    <div class="actions">
+      <div class="inp" style="min-width:200px"><select id="relMes" aria-label="Mês do relatório"></select></div>
+      <button type="button" class="primary" id="relImprimir">Imprimir / salvar PDF</button>
+      <button type="button" id="relFechar">Fechar</button>
+    </div>
+    <div class="etq-wrap rel-wrap"><div class="rel-folha" id="relFolha"></div></div>
+  </div>
+</div>
+
 <div class="modal" id="camModal" hidden role="dialog" aria-modal="true" aria-labelledby="camTit">
   <div class="modal-card">
     <h2 id="camTit">Ler código pela câmera</h2>
@@ -2030,6 +2159,7 @@ window.iniciarCusto3D = function () {
     if (Math.abs(d) < 0.005) return "igual ao mês anterior";
     return `${sobe ? "▲" : "▼"} ${brl(Math.abs(d))} vs mês anterior`;
   }
+  const ctN2 = (v) => (Math.round(v * 100) / 100).toFixed(2).replace(".", ",");
   const ctMesCurto = (ym) => { const [y, m] = ym.split("-"); return new Date(+y, +m - 1, 1).toLocaleDateString("pt-BR", { month: "short" }).replace(".", "") + "/" + y.slice(2); };
   const ctBrlCurto = (v) => { const a = Math.abs(v), s = v < 0 ? "−" : ""; return a >= 1000 ? s + "R$ " + (a / 1000).toFixed(a >= 10000 ? 0 : 1).replace(".", ",") + " mil" : s + "R$ " + Math.round(a); };
   function ctPasso(v) {
@@ -2097,6 +2227,7 @@ window.iniciarCusto3D = function () {
 
     // Tabela
     $("ctBody").innerHTML = [...serie].reverse().map((s) => `<tr><td>${ctCap(nomeMes(s.ym))}</td><td class="money">${s.qtd}</td><td class="money">${brl(s.fat)}</td><td class="money">${brl(s.desp)}</td><td class="money ${s.luc < 0 ? "neg" : ""}"><b>${brl(s.luc)}</b></td><td class="money">${s.fat > 0 ? ctPct(s.luc / s.fat * 100) : "—"}</td></tr>`).join("");
+    renderNotas();
   }
   $("ctMes").addEventListener("change", renderContab);
   let ctLarg = 0;
@@ -2119,9 +2250,209 @@ window.iniciarCusto3D = function () {
   $("btnCopiarCt").addEventListener("click", () => {
     const serie = ctMesesAte($("ctMes").value, +$("ctJanela").value || 6).map(ctResumo);
     const linhas = [["Mês", "Pedidos", "Faturamento", "Despesas", "Lucro", "Margem %"].join("\t")]
-      .concat(serie.map((s) => [nomeMes(s.ym), s.qtd, n2(s.fat), n2(s.desp), n2(s.luc), s.fat > 0 ? n2(s.luc / s.fat * 100) : ""].join("\t")));
+      .concat(serie.map((s) => [nomeMes(s.ym), s.qtd, ctN2(s.fat), ctN2(s.desp), ctN2(s.luc), s.fat > 0 ? ctN2(s.luc / s.fat * 100) : ""].join("\t")));
     copiar(linhas.join("\n"), "Tabela copiada. Cole no Excel ou Google Planilhas.", (m) => avisoEm("toastCt", m));
   });
+
+
+  // ---------- Nota fiscal MEI ----------
+  const NFCKEY = "calc3d-nfcfg-v1", MEI_LIM = 81000;
+  const n2 = (v) => (Math.round(v * 100) / 100).toFixed(2).replace(".", ",");
+  const nfCfgPadrao = (a) => ({ ativ: a || "ind", ncm: "", cfopIn: a === "com" ? "5102" : "5101", cfopOut: a === "com" ? "6102" : "6101", un: "UN", abertura: "" });
+  let nfCfg = Object.assign(nfCfgPadrao(), load(NFCKEY, {}));
+  let nfPed = null;
+  const ehPJ = (c) => !!c && soDig(c.doc).length === 14;
+  const cliAtualDe = (p) => (p.cliente && clientes.find((c) => c.id && c.id === p.cliente.id)) || p.cliente;
+  function chaveOk(ch) {
+    if (!/^\d{44}$/.test(ch)) return false;
+    let soma = 0, peso = 2;
+    for (let i = 42; i >= 0; i--) { soma += +ch[i] * peso; peso = peso === 9 ? 2 : peso + 1; }
+    const r = soma % 11, dv = r < 2 ? 0 : 11 - r;
+    return dv === +ch[43];
+  }
+  function preencherNfCfg() {
+    $("nfAtiv").value = nfCfg.ativ; $("nfNcm").value = nfCfg.ncm; $("nfCfopIn").value = nfCfg.cfopIn;
+    $("nfCfopOut").value = nfCfg.cfopOut; $("nfUn").value = nfCfg.un; $("nfAbertura").value = nfCfg.abertura || "";
+  }
+  $("nfAtiv").addEventListener("change", () => { const p = nfCfgPadrao($("nfAtiv").value); $("nfCfopIn").value = p.cfopIn; $("nfCfopOut").value = p.cfopOut; });
+  $("btnNfCfg").addEventListener("click", () => {
+    nfCfg = { ativ: $("nfAtiv").value, ncm: soDig($("nfNcm").value).slice(0, 8), cfopIn: soDig($("nfCfopIn").value), cfopOut: soDig($("nfCfopOut").value),
+      un: $("nfUn").value.trim().toUpperCase() || "UN", abertura: $("nfAbertura").value };
+    save(NFCKEY, nfCfg); preencherNfCfg(); renderNotas(); avisoEm("toastNf", "Dados fixos da nota salvos");
+  });
+
+  function renderLimiteMei(ano) {
+    const fat = pedidos.filter((p) => p.status !== "Cancelado" && String(p.data).slice(0, 4) === ano).reduce((a, p) => a + (+p.preco || 0), 0);
+    let lim = MEI_LIM, meses = 12, prop = false;
+    if (nfCfg.abertura && nfCfg.abertura.slice(0, 4) === ano) { meses = 13 - +nfCfg.abertura.slice(5, 7); lim = 6750 * meses; prop = true; }
+    const pct = lim ? fat / lim * 100 : 0;
+    const hojeYM = hojeISO().slice(0, 7);
+    const mesesPassados = ano < hojeYM.slice(0, 4) ? meses : Math.max(1, Math.min(meses, +hojeYM.slice(5, 7) - (12 - meses)));
+    const n = pct > 100 ? "passou" : pct >= 90 ? "alto" : pct >= 75 ? "atencao" : "ok";
+    const box = $("meiLim"); box.dataset.n = n;
+    const alerta = {
+      ok: "",
+      atencao: "Atenção: você já usou mais de 75% do limite do ano.",
+      alto: "Cuidado: o limite do MEI está quase no fim. Fale com seu contador.",
+      passou: pct > 120 ? "Limite ultrapassado em mais de 20%: o desenquadramento do MEI pode valer desde janeiro. Procure seu contador." : "Limite ultrapassado (até 20%): você continua MEI este ano, mas paga a diferença e sai do MEI no ano que vem. Procure seu contador.",
+    }[n];
+    box.innerHTML = `<div class="topo"><span>Faturamento do MEI em ${ano}</span><span><b>${brl(fat)}</b> de ${brl(lim)}${prop ? " (proporcional)" : ""}</span></div>
+      <div class="trilho" role="progressbar" aria-label="Limite do MEI usado" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><i style="width:${Math.min(100, pct).toFixed(1)}%"></i></div>
+      <div class="info"><span>Usado: <b>${ctPct(pct)}</b></span><span>Ainda pode faturar: <b>${brl(Math.max(0, lim - fat))}</b></span><span>Média por mês: <b>${brl(fat / mesesPassados)}</b> (limite ${brl(lim / meses)})</span></div>
+      ${alerta ? `<p class="alerta">${alerta}</p>` : ""}`;
+  }
+
+  function renderNotas() {
+    if (!$("nfBody")) return;
+    const ym = $("ctMes").value || hojeISO().slice(0, 7);
+    renderLimiteMei(ym.slice(0, 4));
+    const doMes = pedidos.filter((p) => p.status !== "Cancelado" && mesDe(p.data) === ym).sort((a, b) => (b.num || 0) - (a.num || 0));
+    const f = $("nfFiltro").value;
+    const lista = doMes.filter((p) => !f || (f === "com" ? !!p.nf : f === "sem" ? !p.nf : !p.nf && ehPJ(cliAtualDe(p))));
+    const comNf = doMes.filter((p) => p.nf), obg = doMes.filter((p) => !p.nf && ehPJ(cliAtualDe(p)));
+    $("nfResumo").innerHTML = `${comNf.length} com nota · ${brl(comNf.reduce((a, p) => a + (+p.preco || 0), 0))}` + (obg.length ? ` · <b style="color:var(--c-fal)">${obg.length} obrigatória${obg.length > 1 ? "s" : ""} sem nota</b>` : "");
+    $("nfBody").innerHTML = lista.map((p) => {
+      const c = cliAtualDe(p), pj = ehPJ(c);
+      const st = p.nf ? `<span class="chip nf-ok">✓ Nº ${esc(p.nf.num)}${p.nf.serie ? " série " + esc(p.nf.serie) : ""}</span>`
+        : pj ? `<span class="chip nf-obg">! Obrigatória (CNPJ)</span>` : `<span class="chip">Só se o cliente pedir</span>`;
+      return `<tr data-id="${p.id}"><td class="num">${fmtNum(p.num)}</td><td class="num">${fmtData(p.data)}</td>
+        <td>${c ? esc(c.nome) : '<span class="hint">Sem cliente</span>'}${c && c.doc ? `<small>${pj ? "CNPJ" : "CPF"} ${esc(c.doc)}</small>` : ""}</td>
+        <td class="money">${brl(p.preco)}</td><td>${st}</td>
+        <td class="acoes"><button type="button" data-a="nf">${p.nf ? "Ver nota" : "Preparar nota"}</button></td></tr>`;
+    }).join("");
+    $("nfWrap").hidden = lista.length === 0;
+    $("nfVazio").hidden = lista.length > 0;
+    $("nfVazio").textContent = doMes.length ? "Nenhum pedido com esse filtro neste mês." : "Nenhum pedido neste mês.";
+  }
+  $("nfFiltro").addEventListener("change", renderNotas);
+  $("nfBody").addEventListener("click", (e) => { const b = e.target.closest("button[data-a=nf]"); if (b) abrirNota(b.closest("tr").dataset.id); });
+
+  let nfTexto = "";
+  function abrirNota(id) {
+    const p = pedidos.find((x) => x.id === id); if (!p) return;
+    nfPed = p;
+    const c = cliAtualDe(p) || {}, emp = load(EMKEY, {}) || {};
+    const ufE = (emp.uf || "").toUpperCase(), ufC = (c.uf || "").toUpperCase();
+    const fora = ufE && ufC && ufE !== ufC;
+    const qtd = Math.max(1, +p.qtd || 1), unit = (+p.preco || 0) / qtd;
+    const doc = soDig(c.doc);
+    const end = [[c.rua, c.numero].filter(Boolean).join(", ") + (c.compl ? " - " + c.compl : ""), c.bairro].filter(Boolean).join(" - ");
+    const grupos = [
+      ["Destinatário (cliente)", [
+        ["Nome", c.nome], [doc.length === 14 ? "CNPJ" : "CPF", c.doc], ["Endereço", end], ["Cidade / UF", [c.cidade, ufC].filter(Boolean).join(" / ")], ["CEP", c.cep], ["E-mail", c.email, true], ["Telefone", c.tel, true],
+      ]],
+      ["Produto", [
+        ["Descrição", p.peca], ["NCM", nfCfg.ncm ? nfCfg.ncm.replace(/^(\d{4})(\d{2})(\d{2})$/, "$1.$2.$3") : ""], ["Unidade", nfCfg.un], ["Quantidade", String(qtd)],
+        ["Valor unitário", n2(unit)], ["Valor total", n2(+p.preco || 0)],
+      ]],
+      ["Operação", [
+        ["Natureza", nfCfg.ativ === "com" ? "Venda de mercadoria" : "Venda de produção do estabelecimento"],
+        ["CFOP", fora ? nfCfg.cfopOut : nfCfg.cfopIn], ["Destino", fora ? `Outro estado (${ufE} → ${ufC})` : "Dentro do estado"],
+        ["Consumidor final", doc.length === 14 ? "Não (empresa), confirme" : "Sim"], ["Pedido", fmtNum(p.num)],
+      ]],
+    ];
+    const avisos = [];
+    if (!c.nome) avisos.push("Este pedido não tem cliente. Cadastre o cliente para emitir a nota.");
+    else {
+      if (!doc) avisos.push("Falta o CPF/CNPJ do cliente (Clientes → editar).");
+      if (!c.rua || !c.cidade || !ufC || !c.cep) avisos.push("Falta o endereço completo do cliente.");
+    }
+    if (!nfCfg.ncm) avisos.push("Falta o NCM padrão: preencha em “Dados fixos da nota”.");
+    if (!ufE) avisos.push("Falta a UF da sua empresa em Minha empresa → Dados da empresa (define o CFOP).");
+    $("nfAvisos").innerHTML = avisos.map((a) => `<li>${esc(a)}</li>`).join("");
+    $("nfAvisos").hidden = !avisos.length;
+    nfTexto = grupos.map(([g, ls]) => g.toUpperCase() + "\n" + ls.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n")).join("\n\n");
+    $("nfCampos").innerHTML = grupos.map(([g, ls]) => `<h3>${esc(g)}</h3>` + ls.map(([k, v, opc]) =>
+      `<div class="nf-lin"><span>${esc(k)}</span>${v ? `<b>${esc(v)}</b><button type="button" data-copia="${esc(v)}">Copiar</button>` : `<b class="${opc ? "opc" : "falta"}">${opc ? "—" : "falta preencher"}</b><span></span>`}</div>`).join("")).join("");
+    $("nfTit").textContent = `Nota fiscal do pedido ${fmtNum(p.num)}`;
+    $("nfChave").value = p.nf ? p.nf.chave || "" : ""; $("nfNum").value = p.nf ? p.nf.num : ""; $("nfSerie").value = p.nf ? p.nf.serie || "" : "";
+    $("nfData").value = p.nf ? p.nf.data : hojeISO(); $("nfChaveErro").textContent = "";
+    $("nfRemover").hidden = !p.nf; $("nfSalvar").textContent = p.nf ? "Salvar alterações" : "Registrar nota";
+    $("nfModal").hidden = false; document.body.style.overflow = "hidden";
+  }
+  function fecharNota() { $("nfModal").hidden = true; document.body.style.overflow = ""; nfPed = null; }
+  $("nfFechar").addEventListener("click", fecharNota);
+  $("nfModal").addEventListener("click", (e) => {
+    if (e.target === $("nfModal")) { fecharNota(); return; }
+    const b = e.target.closest("button[data-copia]");
+    if (b) copiar(b.dataset.copia, "Copiado: " + b.dataset.copia.slice(0, 40), (m) => avisoEm("toastNfM", m));
+  });
+  $("nfCopiarTudo").addEventListener("click", () => copiar(nfTexto, "Dados da nota copiados", (m) => avisoEm("toastNfM", m)));
+  $("nfChave").addEventListener("input", () => {
+    const ch = soDig($("nfChave").value);
+    $("nfChaveErro").textContent = "";
+    if (ch.length === 44) {
+      if (!chaveOk(ch)) { $("nfChaveErro").textContent = "Chave inválida: confira os números"; return; }
+      $("nfSerie").value = String(+ch.slice(22, 25)); $("nfNum").value = String(+ch.slice(25, 34));
+      $("nfData").value = $("nfData").value || hojeISO();
+    } else if (ch.length > 44) $("nfChaveErro").textContent = "A chave tem 44 números";
+  });
+  $("nfSalvar").addEventListener("click", () => {
+    if (!nfPed) return;
+    const ch = soDig($("nfChave").value), num = soDig($("nfNum").value);
+    if (ch && (ch.length !== 44 || !chaveOk(ch))) { $("nfChaveErro").textContent = "Chave inválida: confira os 44 números ou deixe em branco"; return; }
+    if (!num) { avisoEm("toastNfM", "Informe o número da nota emitida"); $("nfNum").focus(); return; }
+    const p = pedidos.find((x) => x.id === nfPed.id); if (!p) return;
+    p.nf = { num, serie: soDig($("nfSerie").value), data: $("nfData").value || hojeISO(), chave: ch };
+    salvarPedidos(); fecharNota(); avisoEm("toastNf", `Nota nº ${num} registrada no pedido ${fmtNum(p.num)}`);
+  });
+  $("nfRemover").addEventListener("click", () => {
+    const b = $("nfRemover");
+    if (!b.classList.contains("confirmar")) { b.classList.add("confirmar"); b.textContent = "Confirmar"; setTimeout(() => { b.classList.remove("confirmar"); b.textContent = "Apagar registro"; }, 4000); return; }
+    const p = nfPed && pedidos.find((x) => x.id === nfPed.id);
+    b.classList.remove("confirmar"); b.textContent = "Apagar registro";
+    if (p) { delete p.nf; salvarPedidos(); }
+    fecharNota(); avisoEm("toastNf", "Registro da nota apagado (a nota em si continua emitida no app)");
+  });
+
+  // Relatório mensal de receitas brutas
+  function renderRelatorio() {
+    const ym = $("relMes").value, emp = load(EMKEY, {}) || {};
+    const peds = pedidos.filter((p) => p.status !== "Cancelado" && mesDe(p.data) === ym);
+    const com = peds.filter((p) => p.nf).reduce((a, p) => a + (+p.preco || 0), 0);
+    const sem = peds.filter((p) => !p.nf).reduce((a, p) => a + (+p.preco || 0), 0);
+    const ind = nfCfg.ativ !== "com", v = (x) => brl(x);
+    const bloco = (tit, ini, ativo) => `<tr><th colspan="2">${tit}</th></tr>
+      <tr><td>${ini[0]} – Receita bruta com dispensa de emissão de documento fiscal</td><td class="v">${v(ativo ? sem : 0)}</td></tr>
+      <tr><td>${ini[1]} – Receita bruta com documento fiscal emitido</td><td class="v">${v(ativo ? com : 0)}</td></tr>
+      <tr class="tot"><td>${ini[2]} – Total das receitas (${ini[0]} + ${ini[1]})</td><td class="v">${v(ativo ? sem + com : 0)}</td></tr>`;
+    const notas = peds.filter((p) => p.nf).sort((a, b) => (+a.nf.num) - (+b.nf.num));
+    $("relFolha").innerHTML = `<h1>RELATÓRIO MENSAL DAS RECEITAS BRUTAS</h1>
+      <table><tr><td style="width:40%"><b>CNPJ:</b> ${esc(emp.doc || "")}</td><td><b>Empreendedor individual:</b> ${esc(emp.nome || "")}</td></tr>
+      <tr><td colspan="2"><b>Período de apuração:</b> ${ctCap(nomeMes(ym))}</td></tr></table>
+      <table>${bloco("RECEITA BRUTA MENSAL – REVENDA DE MERCADORIAS (COMÉRCIO)", ["I", "II", "III"], !ind)}
+      ${bloco("RECEITA BRUTA MENSAL – VENDA DE PRODUTOS INDUSTRIALIZADOS (INDÚSTRIA)", ["IV", "V", "VI"], ind)}
+      ${bloco("RECEITA BRUTA MENSAL – PRESTAÇÃO DE SERVIÇOS", ["VII", "VIII", "IX"], false)}
+      <tr class="tot"><td>X – TOTAL GERAL DAS RECEITAS BRUTAS NO MÊS (III + VI + IX)</td><td class="v">${v(sem + com)}</td></tr></table>
+      <div class="anexos"><b>ENCONTRAM-SE ANEXADOS A ESTE RELATÓRIO:</b>
+        <ul><li>Os documentos fiscais comprobatórios das entradas de mercadorias e serviços tomados referentes ao período;</li>
+        <li>As notas fiscais relativas às operações ou prestações realizadas eventualmente emitidas${notas.length ? ": " + notas.map((p) => "nº " + esc(p.nf.num) + (p.nf.data ? " de " + fmtDia(p.nf.data) : "")).join(", ") : " (nenhuma neste mês)"}.</li></ul></div>
+      <div class="ass"><div>Local e data</div><div>Assinatura do empresário</div></div>`;
+  }
+  $("btnRelMei").addEventListener("click", () => {
+    const meses = [...$("ctMes").options].map((o) => o.value);
+    $("relMes").innerHTML = meses.map((m) => `<option value="${m}">${ctCap(nomeMes(m))}</option>`).join("");
+    const atual = $("ctMes").value, ant = ctMesesAte(hojeISO().slice(0, 7), 2)[0];
+    $("relMes").value = atual === hojeISO().slice(0, 7) && meses.includes(ant) ? ant : atual;
+    renderRelatorio(); $("relModal").hidden = false; document.body.style.overflow = "hidden";
+  });
+  $("relMes").addEventListener("change", renderRelatorio);
+  function fecharRel() { $("relModal").hidden = true; document.body.style.overflow = ""; }
+  $("relFechar").addEventListener("click", fecharRel);
+  $("relModal").addEventListener("click", (e) => { if (e.target === $("relModal")) fecharRel(); });
+  $("relImprimir").addEventListener("click", () => {
+    const pg = $("etqPage"), antes = pg.textContent;
+    pg.textContent = "@page { size: A4; margin: 15mm; }";
+    const volta = () => { pg.textContent = antes; window.removeEventListener("afterprint", volta); };
+    window.addEventListener("afterprint", volta);
+    if (window.Android && window.Android.imprimir) { window.Android.imprimir(); setTimeout(volta, 3000); } else window.print();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (!$("nfModal").hidden) fecharNota();
+    else if (!$("relModal").hidden) fecharRel();
+  });
+  preencherNfCfg();
 
   // ---------- Despesas da empresa ----------
   const DPKEY = "calc3d-desp-produtos-v1", DKEY = "calc3d-despesas-v1";
