@@ -101,15 +101,42 @@
     gravarJ(SES, sessao);
   }
 
+  // A chave de renovação do Supabase muda a cada uso. Com o sistema aberto em
+  // mais de uma janela (app + aba, duas abas), todas leem a sessão mais nova
+  // gravada no aparelho e só uma renova por vez, para nenhuma usar chave velha.
+  let renovando = null;
+  function sessaoMaisNova() {
+    const s = lerJ(SES, null);
+    if (s && s.refresh_token && s.user && (!sessao || (s.expires_at || 0) >= (sessao.expires_at || 0))) sessao = s;
+    return sessao;
+  }
+  window.addEventListener("storage", (e) => { if (e.key === SES) sessao = lerJ(SES, null); });
+
   async function token() {
+    sessaoMaisNova();
     if (!sessao) throw new Error("Não conectado");
     if (sessao.access_token && sessao.expires_at * 1000 > Date.now() + 60000) return sessao.access_token;
+    if (!renovando) {
+      const fazer = () => renovarSessao();
+      renovando = (navigator.locks ? navigator.locks.request("c3d-renovar-sessao", fazer) : fazer())
+        .finally(() => { renovando = null; });
+    }
+    return renovando;
+  }
+
+  async function renovarSessao() {
+    sessaoMaisNova();   // outra janela pode ter acabado de renovar
+    if (!sessao) throw new Error("Não conectado");
+    if (sessao && sessao.access_token && sessao.expires_at * 1000 > Date.now() + 60000) return sessao.access_token;
+    const usado = sessao.refresh_token;
     try {
-      const r = await req("/auth/v1/token?grant_type=refresh_token", { method: "POST", body: JSON.stringify({ refresh_token: sessao.refresh_token }) }, false);
+      const r = await req("/auth/v1/token?grant_type=refresh_token", { method: "POST", body: JSON.stringify({ refresh_token: usado }) }, false);
       guardarSessao(r);
       return sessao.access_token;
     } catch (e) {
       if (!e.offline && (e.status === 400 || e.status === 401)) {
+        const atual = lerJ(SES, null);
+        if (atual && atual.refresh_token && atual.refresh_token !== usado) { sessao = atual; return renovarSessao(); }
         sessao = null; apagar(SES);
         abrirLogin(); const x = new Error("Sessão expirada. Toque em ☁ para entrar de novo."); x.sessao = true; throw x;
       }
