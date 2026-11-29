@@ -65,7 +65,11 @@ body {
 }
 .wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 24px; }
 
-header { display: grid; gap: 6px; }
+header { display: flex; align-items: center; gap: 18px; }
+header .topo-logo { height: 76px; width: auto; flex: none; }
+header .topo-txt { display: grid; gap: 6px; min-width: 0; }
+@media (max-width: 560px) { header { flex-direction: column; align-items: flex-start; gap: 12px; } header .topo-logo { height: 64px; } }
+.login-logo { height: 110px; width: auto; justify-self: center; }
 h1 {
   font-family: var(--font-display); font-weight: 800; font-size: clamp(26px, 4vw, 36px);
   margin: 0; letter-spacing: -0.01em; text-wrap: balance;
@@ -471,8 +475,11 @@ body.modo-func #pedidos .kpis, body.modo-func #estoque .kpis { grid-template-col
 
 <div class="wrap">
   <header>
+    <img class="topo-logo" src="logo-jr.png" alt="JR PRINTER 3D">
+    <div class="topo-txt">
     <h1>Custo de Impressão 3D</h1>
     <p class="lede">Importe o arquivo fatiado do Bambu Studio ou digite o peso (g) e o tempo de impressão. A calculadora soma filamento, energia e os extras que você marcar, e aplica o seu lucro.</p>
+    </div>
   </header>
 
   <nav class="tabs" aria-label="Seções">
@@ -1090,6 +1097,7 @@ body.modo-func #pedidos .kpis, body.modo-func #estoque .kpis { grid-template-col
 
 <div class="modal login-tela" id="sbModal" hidden role="dialog" aria-modal="true" aria-labelledby="sbTitulo">
   <form class="modal-card" id="sbForm" autocomplete="on">
+    <img class="login-logo" src="logo-jr.png" alt="JR PRINTER 3D">
     <h2 id="sbTitulo">JR PRINTER 3D · Custo 3D</h2>
     <p class="hint" style="margin:0;justify-self:start">Entre com seu e-mail e senha para acessar o sistema.</p>
     <div class="f" style="width:100%">

@@ -1,7 +1,7 @@
 // Custo 3D - service worker
 // Busca sempre a versão mais nova na internet; sem internet, usa a última cópia guardada.
 // Não guarda nada do Supabase (só os arquivos do próprio site).
-const CACHE = "custo3d-v1";
+const CACHE = "custo3d-v2";
 
 self.addEventListener("install", (e) => self.skipWaiting());
 self.addEventListener("activate", (e) => {
