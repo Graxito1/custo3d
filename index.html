@@ -1001,7 +1001,7 @@ body.modo-func #notas { display: none !important; }
         <button type="button" id="btnRelMei">Relatório mensal de receitas</button>
       </div>
       <div class="mei-lim" id="meiLim"></div>
-      <p class="hint" style="margin:0">A nota é obrigatória quando o cliente tem <b>CNPJ</b> ou quando o cliente pede. Ela é emitida no app oficial e gratuito <b>Nota Fiscal Fácil (NFF)</b>; aqui o sistema separa os dados de cada pedido para você copiar e guarda o número da nota emitida.</p>
+      <p class="hint" style="margin:0">A nota é obrigatória quando o cliente tem <b>CNPJ</b> ou quando o cliente pede. Ela é emitida no emissor gratuito de <b>Nota Fiscal Avulsa (NFA-e) para MEI da SEFAZ RS</b>; aqui o sistema separa os dados de cada pedido para você copiar e guarda o número da nota emitida. <a class="link-abrir" href="https://nfe-extranet.sefazrs.rs.gov.br/apl/nfa/nfaLoginCidadao/nfaLoginCidadao.aspx" target="_blank" rel="noopener noreferrer">Abrir emissor da SEFAZ RS ↗</a></p>
       <div class="filtros dois">
         <div class="inp"><select id="nfFiltro" aria-label="Filtrar pedidos por nota">
           <option value="">Todos os pedidos do mês</option>
@@ -1021,7 +1021,7 @@ body.modo-func #notas { display: none !important; }
       <details class="cat" id="nfCfgBox">
         <summary>Dados fixos da nota (configure uma vez)</summary>
         <div class="cat-corpo">
-          <p class="hint" style="margin:0">Esses dados se repetem em todas as notas. Confirme o NCM e o CFOP com seu contador; depois de salvos, eles aparecem prontos em cada pedido.</p>
+          <p class="hint" style="margin:0">Esses dados se repetem em todas as notas. Confirme o NCM e o CFOP com seu contador; depois de salvos, eles aparecem prontos em cada pedido. <a class="link-abrir" href="https://www.sefaz.rs.gov.br/NFE/NFE-WIZARD_NCM-CON.aspx" target="_blank" rel="noopener noreferrer">Consultar NCM na SEFAZ RS ↗</a></p>
           <div class="nf-cfg">
             <div class="f"><label for="nfAtiv">O que você vende</label><div class="inp"><select id="nfAtiv"><option value="ind">Peças que eu fabrico (indústria)</option><option value="com">Revenda de mercadoria (comércio)</option></select></div></div>
             <div class="f"><label for="nfNcm">NCM padrão</label><div class="inp"><input id="nfNcm" type="text" inputmode="numeric" placeholder="8 dígitos" maxlength="10"></div></div>
@@ -1416,11 +1416,12 @@ body.modo-func #notas { display: none !important; }
   <div class="modal-card">
     <h2 id="nfTit">Nota fiscal do pedido</h2>
     <ul class="nf-avisos" id="nfAvisos" hidden></ul>
-    <p class="nf-passo">1. Copie os dados para o app Nota Fiscal Fácil</p>
+    <p class="nf-passo">1. Copie os dados para o emissor de nota avulsa MEI (SEFAZ RS)</p>
     <div class="nf-campos" id="nfCampos"></div>
     <div class="actions">
       <button type="button" id="nfCopiarTudo">Copiar tudo</button>
-      <a class="link-abrir" href="https://dfe-portal.svrs.rs.gov.br/Nff" target="_blank" rel="noopener noreferrer" style="align-self:center">Abrir portal da Nota Fiscal Fácil ↗</a>
+      <a class="primary" href="https://nfe-extranet.sefazrs.rs.gov.br/apl/nfa/nfaLoginCidadao/nfaLoginCidadao.aspx" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center;padding:8px 14px;border-radius:9px;background:var(--accent);color:var(--accent-ink);font-weight:600">Abrir emissor da SEFAZ RS ↗</a>
+      <a class="link-abrir" href="https://atendimento.receita.rs.gov.br/como-preencher-e-emitir-nota-fiscal-avulsa-nfa-e-sendo-um-mei" target="_blank" rel="noopener noreferrer" style="align-self:center">Como preencher (Receita RS) ↗</a>
     </div>
     <p class="nf-passo">2. Depois de emitir, registre a nota aqui</p>
     <div class="nf-reg">
