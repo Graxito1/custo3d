@@ -612,7 +612,7 @@ details.cat[open] > summary::before { transform: rotate(90deg); }
 .ct-cats li > span:last-child { text-align: right; white-space: nowrap; }
 @media (max-width: 480px) { .ct-cats li { grid-template-columns: 1fr auto; row-gap: 4px; } .ct-cats .barra { grid-column: 1 / -1; grid-row: 2; } }
 #contab details.cat .tbl td, #contab details.cat .tbl th { white-space: nowrap; }
-body.modo-func #contab { display: none !important; }
+body.modo-func #contab, body.modo-func .tabs a[data-v="contabilidade"], body.modo-func #vContab { display: none !important; }
 </style>
 </head>
 <body>
@@ -631,6 +631,7 @@ body.modo-func #contab { display: none !important; }
     <a href="#orcamento" data-v="orcamento" aria-current="page">Orçamento</a>
     <a href="#clientes" data-v="clientes">Clientes<span class="cnt" id="cntCli"></span></a>
     <a href="#empresa" data-v="empresa">Minha empresa</a>
+    <a href="#contabilidade" data-v="contabilidade">Contabilidade</a>
     <span class="nuvem" id="nuvemChip" hidden role="button" tabindex="0" style="cursor:pointer" title="Nuvem"></span>
   </nav>
 
@@ -906,8 +907,7 @@ body.modo-func #contab { display: none !important; }
     </div>
   </section>
 
-  <section id="vEmpresa" hidden>
-
+  <section id="vContab" hidden>
     <div class="pedidos" id="contab">
       <div class="ped-top">
         <h2>Contabilidade</h2>
@@ -945,6 +945,10 @@ body.modo-func #contab { display: none !important; }
       </details>
       <span class="toast" id="toastCt" role="status"></span>
     </div>
+  </section>
+
+  <section id="vEmpresa" hidden>
+
     <div class="pedidos" id="pedidos">
       <div class="ped-top">
         <h2>Pedidos da empresa</h2>
@@ -1798,10 +1802,10 @@ window.iniciarCusto3D = function () {
   });
 
   // Abas
-  const VIEWS = { orcamento: "vOrcamento", clientes: "vClientes", empresa: "vEmpresa" };
+  const VIEWS = { orcamento: "vOrcamento", clientes: "vClientes", empresa: "vEmpresa", contabilidade: "vContab" };
   function mostrarView(v) {
     if (!VIEWS[v]) v = FUNC ? "empresa" : "orcamento";
-    if (FUNC && v === "orcamento") v = "empresa";
+    if (FUNC && (v === "orcamento" || v === "contabilidade")) v = "empresa";
     Object.entries(VIEWS).forEach(([k, id]) => ($(id).hidden = k !== v));
     document.querySelectorAll(".tabs a").forEach((a) => { if (a.dataset.v === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   }
