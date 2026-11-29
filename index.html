@@ -2258,8 +2258,14 @@ window.iniciarCusto3D = function () {
   // ---------- Nota fiscal MEI ----------
   const NFCKEY = "calc3d-nfcfg-v1", MEI_LIM = 81000;
   const n2 = (v) => (Math.round(v * 100) / 100).toFixed(2).replace(".", ",");
-  const nfCfgPadrao = (a) => ({ ativ: a || "ind", ncm: "", cfopIn: a === "com" ? "5102" : "5101", cfopOut: a === "com" ? "6102" : "6101", un: "UN", abertura: "" });
-  let nfCfg = Object.assign(nfCfgPadrao(), load(NFCKEY, {}));
+  const nfCfgPadrao = (a) => ({ ativ: a || "ind", ncm: "", cfopIn: "5102", cfopOut: "6102", un: "UN", abertura: "", v: 2 });
+  const nfCfgSalvo = load(NFCKEY, {}) || {};
+  let nfCfg = Object.assign(nfCfgPadrao(), nfCfgSalvo);
+  if (nfCfgSalvo.v !== 2) {   // 29/11/2026: padrão passou a ser 5102 / 6102
+    if (nfCfg.cfopIn === "5101") nfCfg.cfopIn = "5102";
+    if (nfCfg.cfopOut === "6101") nfCfg.cfopOut = "6102";
+    nfCfg.v = 2;
+  }
   let nfPed = null;
   const ehPJ = (c) => !!c && soDig(c.doc).length === 14;
   const cliAtualDe = (p) => (p.cliente && clientes.find((c) => c.id && c.id === p.cliente.id)) || p.cliente;
@@ -2274,10 +2280,11 @@ window.iniciarCusto3D = function () {
     $("nfAtiv").value = nfCfg.ativ; $("nfNcm").value = nfCfg.ncm; $("nfCfopIn").value = nfCfg.cfopIn;
     $("nfCfopOut").value = nfCfg.cfopOut; $("nfUn").value = nfCfg.un; $("nfAbertura").value = nfCfg.abertura || "";
   }
-  $("nfAtiv").addEventListener("change", () => { const p = nfCfgPadrao($("nfAtiv").value); $("nfCfopIn").value = p.cfopIn; $("nfCfopOut").value = p.cfopOut; });
   $("btnNfCfg").addEventListener("click", () => {
     nfCfg = { ativ: $("nfAtiv").value, ncm: soDig($("nfNcm").value).slice(0, 8), cfopIn: soDig($("nfCfopIn").value), cfopOut: soDig($("nfCfopOut").value),
-      un: $("nfUn").value.trim().toUpperCase() || "UN", abertura: $("nfAbertura").value };
+      un: $("nfUn").value.trim().toUpperCase() || "UN", abertura: $("nfAbertura").value, v: 2 };
+    if (!nfCfg.cfopIn) nfCfg.cfopIn = "5102";
+    if (!nfCfg.cfopOut) nfCfg.cfopOut = "6102";
     save(NFCKEY, nfCfg); preencherNfCfg(); renderNotas(); avisoEm("toastNf", "Dados fixos da nota salvos");
   });
 
@@ -2346,7 +2353,7 @@ window.iniciarCusto3D = function () {
         ["Valor unitário", n2(unit)], ["Valor total", n2(+p.preco || 0)],
       ]],
       ["Operação", [
-        ["Natureza", nfCfg.ativ === "com" ? "Venda de mercadoria" : "Venda de produção do estabelecimento"],
+        ["Natureza", /^[56]101$/.test(fora ? nfCfg.cfopOut : nfCfg.cfopIn) ? "Venda de produção do estabelecimento" : "Venda de mercadoria"],
         ["CFOP", fora ? nfCfg.cfopOut : nfCfg.cfopIn], ["Destino", fora ? `Outro estado (${ufE} → ${ufC})` : "Dentro do estado"],
         ["Consumidor final", doc.length === 14 ? "Não (empresa), confirme" : "Sim"], ["Pedido", fmtNum(p.num)],
       ]],
