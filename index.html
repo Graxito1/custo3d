@@ -825,7 +825,12 @@ body.modo-func #notas { display: none !important; }
             <label for="lucro">Lucro desejado</label>
             <div class="inp"><input id="lucro" type="number" min="0" step="5" value="60"><span>%</span></div>
           </div>
+          <div class="f">
+            <label for="lucroExtra">Acréscimo sobre o lucro</label>
+            <div class="inp"><input id="lucroExtra" type="number" min="0" step="1" value="0"><span>%</span></div>
+          </div>
         </div>
+        <span class="hint">O acréscimo é calculado só em cima do valor do lucro e somado ao preço. Ex.: custo R$ 10, lucro 60% = R$ 6; acréscimo de 10% = R$ 0,60 a mais no preço.</span>
       </fieldset>
 
       <p class="note">O consumo das impressoras é uma média aproximada para PLA. Com mesa mais quente (PETG, ABS) ou câmara fechada, o gasto sobe. Se tiver uma tomada medidora, use o valor real.</p>
@@ -847,6 +852,7 @@ body.modo-func #notas { display: none !important; }
         <div class="totals">
           <div class="strong"><span>Custo total</span><b id="oCusto">R$ 0,00</b></div>
           <div id="lucroRow"><span id="oLucroRot">Lucro</span><b id="oLucro">R$ 0,00</b></div>
+          <div id="extraLucroRow" hidden><span id="oExtraRot">Acréscimo sobre o lucro</span><b id="oExtra">R$ 0,00</b></div>
           <div><span>Energia por hora</span><b id="oHora">R$ 0,00</b></div>
         </div>
       </div>
@@ -1501,7 +1507,7 @@ window.iniciarCusto3D = function () {
     document.querySelectorAll("#formCli input, #formCli textarea").forEach((el) => (el.readOnly = true));
     $("formCli").addEventListener("submit", (e) => { e.preventDefault(); e.stopImmediatePropagation(); }, true);
   }
-  const ids = ["nome","peso","horas","minutos","qtd","precoKg","impressora","watts","kwh","lucro","energiaFixaValor","energiaFixaModo","precoFixoValor","cliente","imgId","link"];
+  const ids = ["nome","peso","horas","minutos","qtd","precoKg","impressora","watts","kwh","lucro","lucroExtra","energiaFixaValor","energiaFixaModo","precoFixoValor","cliente","imgId","link"];
   const KEY = "calc3d-config-v2";
   const LKEY = "calc3d-salvos-v1";
   const EKEY = "calc3d-extras-v1";
@@ -1545,8 +1551,10 @@ window.iniciarCusto3D = function () {
     const opcionais = ativos.reduce((s, x) => s + toNum(x.valor), 0);
     const custo = filamento + energia + opcionais;
     const fixo = $("precoFixo").checked;
-    const preco = fixo ? num("precoFixoValor") * qtd : custo * (1 + num("lucro") / 100);
-    return { horas, qtd, filamento, energia, opcionais, ativos, custo, lucro: preco - custo, preco, fixo };
+    const lucroBase = fixo ? 0 : custo * num("lucro") / 100;
+    const extraLucro = fixo ? 0 : lucroBase * num("lucroExtra") / 100;
+    const preco = fixo ? num("precoFixoValor") * qtd : custo + lucroBase + extraLucro;
+    return { horas, qtd, filamento, energia, opcionais, ativos, custo, lucro: preco - custo, lucroBase, extraLucro, preco, fixo };
   }
 
   function render() {
@@ -1565,11 +1573,15 @@ window.iniciarCusto3D = function () {
     const h = r.horas.toFixed(2).replace(".", ",");
     $("oUnit").textContent = r.qtd > 1 ? `${brl(r.preco / r.qtd)} por peça · ${r.qtd} peças` : `${h} h de impressão · ${tensao()} V`;
     $("oCusto").textContent = brl(r.custo);
-    $("oLucro").textContent = brl(r.lucro);
-    const margem = r.custo > 0 ? Math.round(r.lucro / r.custo * 100) : 0;
+    const lucroMostra = r.fixo ? r.lucro : r.lucroBase;
+    $("oLucro").textContent = brl(lucroMostra);
+    const margem = r.custo > 0 ? Math.round(lucroMostra / r.custo * 100) : 0;
     $("oRotulo").textContent = r.fixo ? "Preço de venda fixo" : "Preço de venda sugerido";
     $("oLucroRot").textContent = r.lucro < 0 ? `Prejuízo (${margem}%)` : `Lucro (${margem}%)`;
     $("lucroRow").classList.toggle("neg", r.lucro < 0);
+    $("extraLucroRow").hidden = !(r.extraLucro > 0);
+    $("oExtraRot").textContent = `Acréscimo (${String(num("lucroExtra")).replace(".", ",")}% sobre o lucro)`;
+    $("oExtra").textContent = "+ " + brl(r.extraLucro);
     $("precoFixoBox").classList.toggle("off", !r.fixo);
     $("lucroBox").classList.toggle("off", r.fixo);
     $("oHora").textContent = r.horas > 0 ? brl(r.energia / r.horas) : brl(0);
@@ -1602,6 +1614,7 @@ window.iniciarCusto3D = function () {
     $("precoFixo").checked = !!cfg.precoFixo;
     if (!("imgId" in cfg)) $("imgId").value = "";
     if (!("link" in cfg)) $("link").value = "";
+    if (!("lucroExtra" in cfg)) $("lucroExtra").value = "0";
     mostrarFoto(); atualizarLink();
   }
 
