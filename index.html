@@ -826,11 +826,11 @@ body.modo-func #notas { display: none !important; }
             <div class="inp"><input id="lucro" type="number" min="0" step="5" value="60"><span>%</span></div>
           </div>
           <div class="f">
-            <label for="lucroExtra">Acréscimo sobre o lucro</label>
+            <label for="lucroExtra">Comissão do vendedor</label>
             <div class="inp"><input id="lucroExtra" type="number" min="0" step="1" value="0"><span>%</span></div>
           </div>
         </div>
-        <span class="hint">O acréscimo é calculado só em cima do valor do lucro e somado ao preço. Ex.: custo R$ 10, lucro 60% = R$ 6; acréscimo de 10% = R$ 0,60 a mais no preço.</span>
+        <span class="hint">A comissão é calculada só em cima do valor do lucro e somada ao preço. Ex.: custo R$ 10, lucro 60% = R$ 6; comissão de 10% = R$ 0,60 a mais no preço. Ao registrar o pedido, ela é lançada sozinha em Despesas (categoria Comissão de vendedor).</span>
       </fieldset>
 
       <p class="note">O consumo das impressoras é uma média aproximada para PLA. Com mesa mais quente (PETG, ABS) ou câmara fechada, o gasto sobe. Se tiver uma tomada medidora, use o valor real.</p>
@@ -852,7 +852,7 @@ body.modo-func #notas { display: none !important; }
         <div class="totals">
           <div class="strong"><span>Custo total</span><b id="oCusto">R$ 0,00</b></div>
           <div id="lucroRow"><span id="oLucroRot">Lucro</span><b id="oLucro">R$ 0,00</b></div>
-          <div id="extraLucroRow" hidden><span id="oExtraRot">Acréscimo sobre o lucro</span><b id="oExtra">R$ 0,00</b></div>
+          <div id="extraLucroRow" hidden><span id="oExtraRot">Comissão do vendedor</span><b id="oExtra">R$ 0,00</b></div>
           <div><span>Energia por hora</span><b id="oHora">R$ 0,00</b></div>
         </div>
       </div>
@@ -1580,7 +1580,7 @@ window.iniciarCusto3D = function () {
     $("oLucroRot").textContent = r.lucro < 0 ? `Prejuízo (${margem}%)` : `Lucro (${margem}%)`;
     $("lucroRow").classList.toggle("neg", r.lucro < 0);
     $("extraLucroRow").hidden = !(r.extraLucro > 0);
-    $("oExtraRot").textContent = `Acréscimo (${String(num("lucroExtra")).replace(".", ",")}% sobre o lucro)`;
+    $("oExtraRot").textContent = `Comissão do vendedor (${String(num("lucroExtra")).replace(".", ",")}% do lucro)`;
     $("oExtra").textContent = "+ " + brl(r.extraLucro);
     $("precoFixoBox").classList.toggle("off", !r.fixo);
     $("lucroBox").classList.toggle("off", r.fixo);
@@ -2044,11 +2044,12 @@ window.iniciarCusto3D = function () {
       id: "p" + Date.now().toString(36), num: numero, data: new Date().toISOString(),
       cliente: c ? JSON.parse(JSON.stringify(c)) : null,
       peca: $("nome").value.trim() || "Sem nome", imgId: $("imgId").value, link: linkUrl(), qtd: r.qtd, peso: num("peso"), seg: Math.round(r.horas * 3600),
-      custo: r.custo, preco: r.preco, lucro: r.lucro, status: "Novo", pago: false,
+      custo: r.custo, preco: r.preco, lucro: Math.round((r.lucro - r.extraLucro) * 100) / 100, comissao: Math.round(r.extraLucro * 100) / 100, status: "Novo", pago: false,
       cfg, extras: JSON.parse(JSON.stringify(extras)),
     });
     salvarPedidos();
-    aviso(`Pedido ${fmtNum(numero)} registrado${c ? " para " + c.nome : ""}`);
+    const com = pedidos[0].comissao;
+    aviso(`Pedido ${fmtNum(numero)} registrado${c ? " para " + c.nome : ""}${com > 0 ? ` · comissão de ${brl(com)} lançada em Despesas` : ""}`);
   });
 
   function filtrados() {
@@ -2477,7 +2478,7 @@ window.iniciarCusto3D = function () {
 
   // ---------- Despesas da empresa ----------
   const DPKEY = "calc3d-desp-produtos-v1", DKEY = "calc3d-despesas-v1";
-  const CATS = ["Filamento", "Peças e manutenção", "Ferramentas e equipamentos", "Embalagem", "Frete e correios", "Energia", "Taxas e impostos", "Outros"];
+  const CATS = ["Filamento", "Peças e manutenção", "Ferramentas e equipamentos", "Embalagem", "Frete e correios", "Energia", "Taxas e impostos", "Comissão de vendedor", "Outros"];
   let dprod = load(DPKEY, []);
   let desp = load(DKEY, []);
   let editProd = null;
@@ -2485,6 +2486,25 @@ window.iniciarCusto3D = function () {
   const fmtDia = (ymd) => { const [y, m, d] = String(ymd).split("-"); return d && m && y ? `${d}/${m}/${y}` : ""; };
 
   function salvarDesp() { save(DPKEY, dprod); save(DKEY, desp); renderDespesas(); }
+
+  // Comissão do vendedor: cada pedido com comissão tem uma despesa ligada (pedId).
+  // Pedido cancelado ou excluído tira a despesa; voltou do cancelado, ela volta.
+  function sincComissoes() {
+    if (FUNC) return false;
+    let mudou = false;
+    const ativos = new Map(pedidos.filter((p) => p.comissao > 0 && p.status !== "Cancelado" && !p.comissaoDel).map((p) => [p.id, p]));
+    const antes = desp.length;
+    desp = desp.filter((d) => !d.pedId || ativos.has(d.pedId));
+    if (desp.length !== antes) mudou = true;
+    ativos.forEach((p, id) => {
+      if (desp.some((d) => d.pedId === id)) return;
+      const iso = new Date(new Date(p.data).getTime() - new Date(p.data).getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+      desp.push({ id: "dc" + id, data: iso, pedId: id, prodId: "", nome: `Comissão do vendedor · Pedido ${fmtNum(p.num)}`, cat: "Comissão de vendedor", qtd: 1, unit: p.comissao, total: p.comissao });
+      mudou = true;
+    });
+    if (mudou) save(DKEY, desp);
+    return mudou;
+  }
 
   function renderSelectProd() {
     const sel = $("dProd"), atual = sel.value;
@@ -2511,6 +2531,7 @@ window.iniciarCusto3D = function () {
       .sort((a, b) => (b.data + b.id).localeCompare(a.data + a.id));
   }
   function renderDespesas() {
+    sincComissoes();
     // filtros
     const selMes = $("fMesD"), mAtual = selMes.dataset.init ? selMes.value : hojeISO().slice(0, 7);
     selMes.dataset.init = "1";
@@ -2570,7 +2591,9 @@ window.iniciarCusto3D = function () {
   $("despBody").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-a=del]"); if (!b) return;
     if (!b.classList.contains("confirmar")) { b.classList.add("confirmar"); b.textContent = "Confirmar"; setTimeout(() => { b.classList.remove("confirmar"); b.textContent = "Excluir"; }, 4000); return; }
-    desp = desp.filter((d) => d.id !== b.closest("tr").dataset.id); salvarDesp(); avisoEm("toastDesp", "Despesa excluída");
+    const idD = b.closest("tr").dataset.id, dd = desp.find((d) => d.id === idD);
+    if (dd && dd.pedId) { const pp = pedidos.find((p) => p.id === dd.pedId); if (pp) { pp.comissaoDel = true; pp.lucro = Math.round((pp.lucro + (pp.comissao || 0)) * 100) / 100; save(OKEY, pedidos); renderPedidos(); } }
+    desp = desp.filter((d) => d.id !== idD); salvarDesp(); avisoEm("toastDesp", "Despesa excluída");
   });
   ["fMesD", "fCatD"].forEach((id) => $(id).addEventListener("change", renderDespesas));
 
